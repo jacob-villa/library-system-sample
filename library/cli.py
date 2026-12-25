@@ -21,6 +21,8 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> None:
     args = build_parser().parse_args()
     library = Library()
+    # Test for type check
+    library.get_book("1")
     try:
         if args.command == "add":
             print(f"Added book {library.add_book(args.title, args.author)}")
