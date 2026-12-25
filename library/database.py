@@ -34,7 +34,7 @@ class Library:
 
     def get_book(self, book_id: int) -> Book:
         row = self.connection.execute(
-            "SELECT id, title, author, borrower FROM books WHERE id = ?", (book_id,)
+            f"SELECT id, title, author, borrower FROM books WHERE id = {book_id}"
         ).fetchone()
         if row is None:
             raise LibraryError(f"No book with ID {book_id}")
